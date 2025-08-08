@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ฟอร์มเช็คอิน</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h2>****สำหรับเช็คอิน</h2>
+
+    <form id="checkinForm">
+      <label>ชื่อผู้เข้าพัก</label>
+      <input type="text" name="guestName" required />
+
+      <label>จองในนาม</label>
+      <input type="text" name="bookedBy" />
+
+      <label>เช็คอินวันที่</label>
+      <input type="date" name="checkinDate" required />
+
+      <label>เช็คอินเวลา</label>
+      <input type="time" name="checkinTime" required />
+
+      <label>ห้องพักเลขที่</label>
+      <input type="text" name="roomNumber" required />
+
+      <label>เวลาอาหารเช้า (ถ้ามี)</label>
+      <input type="text" name="breakfastTime" />
+
+      <label>ยอดรวม (บาท)</label>
+      <input type="number" name="totalAmount" required />
+
+      <label>ยอดชำระ ณ วันเช็คอิน (บาท)</label>
+      <input type="number" name="paymentToday" required />
+      <div class="radio-group">
+        <label><input type="radio" name="paymentMethod" value="โอน" required /> โอน</label>
+        <label><input type="radio" name="paymentMethod" value="เงินสด" required /> เงินสด</label>
+      </div>
+
+      <label>ยอดมัดจำกุญแจ (บาท)</label>
+      <input type="number" name="deposit" required />
+      <div class="radio-group">
+        <label><input type="radio" name="depositMethod" value="โอน" required /> โอน</label>
+        <label><input type="radio" name="depositMethod" value="เงินสด" required /> เงินสด</label>
+      </div>
+
+      <label>แนบรูปภาพ</label>
+      <input type="file" name="photo" accept="image/*" required onchange="previewImage(event)" />
+
+      <label>หมายเหตุ</label>
+      <textarea name="note" rows="3"></textarea>
+
+      <button type="submit">ส่งเช็คอิน</button>
+    </form>
+
+    <div id="result" class="hidden"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
